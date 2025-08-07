@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>日付ベースのパスワード</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #password {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #333;
+    }
+    input[type="text"] {
+      font-size: 1.2em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>日付からパスワード生成</h1>
+  <input type="text" id="edit1" readonly />
+  <br><br>
+  <button onclick="generatePassword()">更新</button>
+
+  <script>
+  function generatePassword() {
+    const now = new Date();
+    const year = now.getFullYear(); // YYYY
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // MM
+    const day = String(now.getDate()).padStart(2, '0'); // DD
+
+    // 例: YYYYMMDD
+    const combined = `${year}${month}${day}`;
+    let nY = 0;
+
+    // 各桁の合計を求める
+    for (let i = 0; i < combined.length; i++) {
+      nY += parseInt(combined[i], 10);
+    }
+
+    nY += 8000;
+
+    document.getElementById("edit1").value = nY;
+  }
+
+  // ページ読み込み時に自動実行
+  window.onload = generatePassword;
+</script>
+</body>
+</html>
